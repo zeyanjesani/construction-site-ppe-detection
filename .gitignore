@@ -1,0 +1,23 @@
+# secrets
+.env
+
+# model weights (large binary files - don't belong in git)
+models/*.pt
+runs/
+
+# datasets (download separately, don't commit)
+data/*
+!data/.gitkeep
+
+# evidence clips generated at runtime
+clips/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# os
+.DS_Store

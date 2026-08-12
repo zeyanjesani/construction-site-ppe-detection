@@ -1,0 +1,34 @@
+# Central configuration for the PPE detection system.
+# Edit these values instead of touching code.
+
+model:
+  # Path to model weights. Start with the stock COCO model (only knows "person",
+  # useful for testing the pipeline before you've trained a PPE-specific model).
+  # After running train/train.py, point this at models/best.pt instead.
+  weights_path: "models/best.pt"
+  confidence_threshold: 0.5
+
+detection:
+  # Any detected class name in this list counts as a safety violation.
+  # These match the labels used by the Roboflow "Construction Site Safety"
+  # dataset. Update this list to match whatever dataset/model you train with.
+  violation_classes:
+    - "NO-Hardhat"
+    - "NO-Safety Vest"
+    - "NO-Mask"
+
+alerting:
+  # Minimum seconds between two emails for the SAME violation class, so an
+  # ongoing violation doesn't send a new email every frame.
+  cooldown_seconds: 300
+
+  # How many seconds of video to keep in the rolling pre-violation buffer,
+  # and how many seconds to keep recording after a violation fires, before
+  # writing out the evidence clip.
+  pre_roll_seconds: 5
+  post_roll_seconds: 3
+
+video:
+  # 0 = default webcam. Can be overridden with --source on the command line.
+  default_source: 0
+  clip_output_dir: "clips"

@@ -1,0 +1,43 @@
+# Ultralytics dataset config, matching the Roboflow "Construction Site
+# Safety" dataset (roboflow-universe-projects/construction-site-safety,
+# CC BY 4.0) downloaded into data/construction-safety/.
+#
+# The zip already ships its own data.yaml at
+# data/construction-safety/data.yaml (paths fixed up to be unambiguous) --
+# this file just mirrors it so `python train/train.py` works with no extra
+# flags. If you swap in a different Roboflow export later, just update
+# `names` below (or pass --data pointing at the new dataset's own yaml).
+
+path: ../data/construction-safety
+train: train/images
+val: valid/images
+test: test/images
+
+# Class indices must match the label .txt files (YOLO format: one line per
+# box as "class_id x_center y_center width height", all normalized 0-1).
+names:
+  0: Excavator
+  1: Gloves
+  2: Hardhat
+  3: Ladder
+  4: Mask
+  5: NO-Hardhat
+  6: NO-Mask
+  7: NO-Safety Vest
+  8: Person
+  9: SUV
+  10: Safety Cone
+  11: Safety Vest
+  12: bus
+  13: dump truck
+  14: fire hydrant
+  15: machinery
+  16: mini-van
+  17: sedan
+  18: semi
+  19: trailer
+  20: truck and trailer
+  21: truck
+  22: van
+  23: vehicle
+  24: wheel loader
